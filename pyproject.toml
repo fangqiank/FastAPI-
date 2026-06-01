@@ -1,0 +1,18 @@
+[project]
+name = "fastapi-backend"
+version = "1.0.0"
+description = "FastAPI 后端项目 - 适配 AI Agent / RAG 场景的分层架构"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.34.0",
+    "pydantic>=2.0.0",
+    "pydantic-settings>=2.0.0",
+    "python-multipart>=0.0.9",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "httpx>=0.27.0",
+]

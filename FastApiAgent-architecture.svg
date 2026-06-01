@@ -1,0 +1,217 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 880" font-family="'Segoe UI',system-ui,sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 7" refX="10" refY="3.5" markerWidth="8" markerHeight="6" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 7" refX="10" refY="3.5" markerWidth="8" markerHeight="6" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#3b82f6"/>
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 10 7" refX="10" refY="3.5" markerWidth="8" markerHeight="6" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#f59e0b"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 7" refX="10" refY="3.5" markerWidth="8" markerHeight="6" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#10b981"/>
+    </marker>
+    <filter id="shadow" x="-2%" y="-2%" width="104%" height="104%">
+      <feDropShadow dx="1" dy="2" stdDeviation="2" flood-opacity="0.1"/>
+    </filter>
+    <filter id="shadow-lg" x="-3%" y="-3%" width="106%" height="106%">
+      <feDropShadow dx="2" dy="3" stdDeviation="4" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1100" height="880" fill="#f8fafc" rx="8"/>
+
+  <!-- Title -->
+  <text x="550" y="36" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">FastApiAgent Architecture</text>
+  <text x="550" y="56" text-anchor="middle" font-size="12" fill="#64748b">Python 3.13 + FastAPI — AI Agent / RAG Layered Backend</text>
+
+  <!-- ===== CLIENT LAYER ===== -->
+  <rect x="370" y="72" width="360" height="50" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1" filter="url(#shadow)"/>
+  <text x="550" y="93" text-anchor="middle" font-size="13" font-weight="600" fill="#334155">Client</text>
+  <text x="550" y="110" text-anchor="middle" font-size="10" fill="#94a3b8">Swagger UI / Frontend / API Consumer</text>
+
+  <!-- Arrow: Client -> API -->
+  <line x1="550" y1="122" x2="550" y2="148" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- ===== API LAYER ===== -->
+  <rect x="40" y="150" width="1020" height="120" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5" filter="url(#shadow-lg)"/>
+  <text x="62" y="172" font-size="13" font-weight="700" fill="#1d4ed8">api/</text>
+  <text x="100" y="172" font-size="10" fill="#60a5fa">路由层 — FastAPI Router + Depends()</text>
+
+  <!-- health -->
+  <rect x="60" y="185" width="130" height="65" rx="6" fill="#fff" stroke="#93c5fd" stroke-width="1"/>
+  <text x="125" y="205" text-anchor="middle" font-size="11" font-weight="600" fill="#1e40af">health.py</text>
+  <text x="125" y="222" text-anchor="middle" font-size="9" fill="#64748b">GET /health</text>
+  <text x="125" y="237" text-anchor="middle" font-size="8" fill="#94a3b8">健康检查</text>
+
+  <!-- rag -->
+  <rect x="210" y="185" width="130" height="65" rx="6" fill="#fff" stroke="#93c5fd" stroke-width="1"/>
+  <text x="275" y="205" text-anchor="middle" font-size="11" font-weight="600" fill="#1e40af">rag.py</text>
+  <text x="275" y="222" text-anchor="middle" font-size="9" fill="#64748b">POST /rag/query</text>
+  <text x="275" y="237" text-anchor="middle" font-size="8" fill="#94a3b8">RAG 检索问答</text>
+
+  <!-- documents -->
+  <rect x="360" y="185" width="150" height="65" rx="6" fill="#fff" stroke="#93c5fd" stroke-width="1"/>
+  <text x="435" y="205" text-anchor="middle" font-size="11" font-weight="600" fill="#1e40af">documents.py</text>
+  <text x="435" y="222" text-anchor="middle" font-size="9" fill="#64748b">POST /documents/upload</text>
+  <text x="435" y="237" text-anchor="middle" font-size="8" fill="#94a3b8">文档上传(202)</text>
+
+  <!-- tasks -->
+  <rect x="530" y="185" width="150" height="65" rx="6" fill="#fff" stroke="#93c5fd" stroke-width="1"/>
+  <text x="605" y="205" text-anchor="middle" font-size="11" font-weight="600" fill="#1e40af">tasks.py</text>
+  <text x="605" y="222" text-anchor="middle" font-size="9" fill="#64748b">POST /tasks</text>
+  <text x="605" y="237" text-anchor="middle" font-size="9" fill="#64748b">GET /tasks/{id}</text>
+
+  <!-- runs -->
+  <rect x="700" y="185" width="170" height="65" rx="6" fill="#fff" stroke="#93c5fd" stroke-width="1"/>
+  <text x="785" y="205" text-anchor="middle" font-size="11" font-weight="600" fill="#1e40af">runs.py</text>
+  <text x="785" y="222" text-anchor="middle" font-size="9" fill="#64748b">GET /runs/{id}/trace</text>
+  <text x="785" y="237" text-anchor="middle" font-size="8" fill="#94a3b8">执行轨迹查询</text>
+
+  <!-- main.py -->
+  <rect x="890" y="185" width="150" height="65" rx="6" fill="#fefce8" stroke="#fbbf24" stroke-width="1"/>
+  <text x="965" y="205" text-anchor="middle" font-size="11" font-weight="600" fill="#92400e">main.py</text>
+  <text x="965" y="222" text-anchor="middle" font-size="9" fill="#64748b">FastAPI App</text>
+  <text x="965" y="237" text-anchor="middle" font-size="8" fill="#94a3b8">lifespan + 中间件</text>
+
+  <!-- Arrows: API -> Services -->
+  <line x1="275" y1="270" x2="275" y2="308" stroke="#3b82f6" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+  <line x1="435" y1="270" x2="435" y2="308" stroke="#3b82f6" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+  <line x1="605" y1="270" x2="605" y2="308" stroke="#3b82f6" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+  <line x1="785" y1="270" x2="785" y2="308" stroke="#3b82f6" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+
+  <!-- ===== SCHEMAS LAYER (side) ===== -->
+  <rect x="920" y="300" width="140" height="80" rx="8" fill="#fefce8" stroke="#fbbf24" stroke-width="1" filter="url(#shadow)"/>
+  <text x="990" y="322" text-anchor="middle" font-size="12" font-weight="700" fill="#92400e">schemas/</text>
+  <text x="990" y="340" text-anchor="middle" font-size="9" fill="#64748b">requests.py</text>
+  <text x="990" y="355" text-anchor="middle" font-size="9" fill="#64748b">responses.py</text>
+  <text x="990" y="370" text-anchor="middle" font-size="8" fill="#94a3b8">Pydantic 校验模型</text>
+
+  <!-- Arrow: API -> Schemas (dashed) -->
+  <line x1="870" y1="250" x2="940" y2="298" stroke="#fbbf24" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arrow-orange)"/>
+
+  <!-- ===== SERVICES LAYER ===== -->
+  <rect x="40" y="310" width="860" height="100" rx="10" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5" filter="url(#shadow-lg)"/>
+  <text x="62" y="332" font-size="13" font-weight="700" fill="#15803d">services/</text>
+  <text x="120" y="332" font-size="10" fill="#4ade80">业务逻辑层 — 编排流程，依赖 Protocol 接口</text>
+
+  <!-- RagService -->
+  <rect x="60" y="345" width="180" height="50" rx="6" fill="#fff" stroke="#86efac" stroke-width="1"/>
+  <text x="150" y="367" text-anchor="middle" font-size="11" font-weight="600" fill="#166534">RagService</text>
+  <text x="150" y="383" text-anchor="middle" font-size="9" fill="#64748b">query() → 检索+生成</text>
+
+  <!-- DocumentService -->
+  <rect x="260" y="345" width="190" height="50" rx="6" fill="#fff" stroke="#86efac" stroke-width="1"/>
+  <text x="355" y="367" text-anchor="middle" font-size="11" font-weight="600" fill="#166534">DocumentService</text>
+  <text x="355" y="383" text-anchor="middle" font-size="9" fill="#64748b">upload() + process()</text>
+
+  <!-- TaskService -->
+  <rect x="470" y="345" width="180" height="50" rx="6" fill="#fff" stroke="#86efac" stroke-width="1"/>
+  <text x="560" y="367" text-anchor="middle" font-size="11" font-weight="600" fill="#166534">TaskService</text>
+  <text x="560" y="383" text-anchor="middle" font-size="9" fill="#64748b">create/complete/fail</text>
+
+  <!-- RunService -->
+  <rect x="670" y="345" width="210" height="50" rx="6" fill="#fff" stroke="#86efac" stroke-width="1"/>
+  <text x="775" y="367" text-anchor="middle" font-size="11" font-weight="600" fill="#166534">RunService</text>
+  <text x="775" y="383" text-anchor="middle" font-size="9" fill="#64748b">create/trace/step/toolcall</text>
+
+  <!-- Arrows: Services -> Repositories -->
+  <line x1="150" y1="410" x2="150" y2="458" stroke="#10b981" stroke-width="1.5" marker-end="url(#arrow-green)"/>
+  <line x1="355" y1="410" x2="355" y2="458" stroke="#10b981" stroke-width="1.5" marker-end="url(#arrow-green)"/>
+  <line x1="560" y1="410" x2="560" y2="458" stroke="#10b981" stroke-width="1.5" marker-end="url(#arrow-green)"/>
+  <line x1="775" y1="410" x2="775" y2="458" stroke="#10b981" stroke-width="1.5" marker-end="url(#arrow-green)"/>
+
+  <!-- ===== PROTOCOLS LAYER ===== -->
+  <rect x="40" y="460" width="860" height="55" rx="8" fill="#faf5ff" stroke="#c084fc" stroke-width="1.5" stroke-dasharray="6,3" filter="url(#shadow)"/>
+  <text x="62" y="483" font-size="12" font-weight="700" fill="#7c3aed">repositories/protocols.py</text>
+  <text x="260" y="483" font-size="10" fill="#a78bfa">Protocol 接口层 — 依赖倒置，Service 只依赖接口</text>
+  <text x="200" y="503" text-anchor="middle" font-size="9" fill="#7c3aed">DocumentRepositoryProtocol</text>
+  <text x="430" text-anchor="middle" font-size="9" fill="#7c3aed" y="503">VectorStoreProtocol</text>
+  <text x="630" text-anchor="middle" font-size="9" fill="#7c3aed" y="503">TaskRepositoryProtocol</text>
+  <text x="810" text-anchor="middle" font-size="9" fill="#7c3aed" y="503">RunRepositoryProtocol</text>
+
+  <!-- ===== REPOSITORIES LAYER ===== -->
+  <rect x="40" y="535" width="860" height="100" rx="10" fill="#fff7ed" stroke="#fdba74" stroke-width="1.5" filter="url(#shadow-lg)"/>
+  <text x="62" y="557" font-size="13" font-weight="700" fill="#c2410c">repositories/</text>
+  <text x="160" y="557" font-size="10" fill="#fb923c">存储层 — InMemory 实现，可替换为 DB</text>
+
+  <!-- InMemoryDocumentRepo -->
+  <rect x="60" y="568" width="195" height="50" rx="6" fill="#fff" stroke="#fdba74" stroke-width="1"/>
+  <text x="157" y="588" text-anchor="middle" font-size="10" font-weight="600" fill="#9a3412">InMemoryDocumentRepo</text>
+  <text x="157" y="604" text-anchor="middle" font-size="8" fill="#94a3b8">dict[UUID, Document]</text>
+
+  <!-- InMemoryVectorStore -->
+  <rect x="275" y="568" width="195" height="50" rx="6" fill="#fff" stroke="#fdba74" stroke-width="1"/>
+  <text x="372" y="588" text-anchor="middle" font-size="10" font-weight="600" fill="#9a3412">InMemoryVectorStore</text>
+  <text x="372" y="604" text-anchor="middle" font-size="8" fill="#94a3b8">list[(UUID, text, vec)]</text>
+
+  <!-- InMemoryTaskRepo -->
+  <rect x="490" y="568" width="180" height="50" rx="6" fill="#fff" stroke="#fdba74" stroke-width="1"/>
+  <text x="580" y="588" text-anchor="middle" font-size="10" font-weight="600" fill="#9a3412">InMemoryTaskRepo</text>
+  <text x="580" y="604" text-anchor="middle" font-size="8" fill="#94a3b8">dict[UUID, TaskItem]</text>
+
+  <!-- InMemoryRunRepo -->
+  <rect x="690" y="568" width="190" height="50" rx="6" fill="#fff" stroke="#fdba74" stroke-width="1"/>
+  <text x="785" y="588" text-anchor="middle" font-size="10" font-weight="600" fill="#9a3412">InMemoryRunRepo</text>
+  <text x="785" y="604" text-anchor="middle" font-size="8" fill="#94a3b8">runs + steps + tool_calls</text>
+
+  <!-- ===== CORE & WORKERS (side panels) ===== -->
+
+  <!-- core/ -->
+  <rect x="40" y="670" width="340" height="140" rx="10" fill="#fefce8" stroke="#fbbf24" stroke-width="1.5" filter="url(#shadow-lg)"/>
+  <text x="62" y="692" font-size="13" font-weight="700" fill="#92400e">core/</text>
+  <text x="100" y="692" font-size="10" fill="#fbbf24">基础设施层</text>
+
+  <rect x="55" y="702" width="145" height="40" rx="5" fill="#fff" stroke="#fcd34d" stroke-width="1"/>
+  <text x="127" y="718" text-anchor="middle" font-size="10" font-weight="600" fill="#92400e">config.py</text>
+  <text x="127" y="732" text-anchor="middle" font-size="8" fill="#94a3b8">pydantic-settings</text>
+
+  <rect x="210" y="702" width="155" height="40" rx="5" fill="#fff" stroke="#fcd34d" stroke-width="1"/>
+  <text x="287" y="718" text-anchor="middle" font-size="10" font-weight="600" fill="#92400e">deps.py</text>
+  <text x="287" y="732" text-anchor="middle" font-size="8" fill="#94a3b8">DI 单例连线</text>
+
+  <rect x="55" y="752" width="145" height="40" rx="5" fill="#fff" stroke="#fcd34d" stroke-width="1"/>
+  <text x="127" y="768" text-anchor="middle" font-size="10" font-weight="600" fill="#92400e">exceptions.py</text>
+  <text x="127" y="782" text-anchor="middle" font-size="8" fill="#94a3b8">全局异常处理</text>
+
+  <rect x="210" y="752" width="155" height="40" rx="5" fill="#fff" stroke="#fcd34d" stroke-width="1"/>
+  <text x="287" y="768" text-anchor="middle" font-size="10" font-weight="600" fill="#92400e">middleware.py</text>
+  <text x="287" y="782" text-anchor="middle" font-size="8" fill="#94a3b8">请求日志</text>
+
+  <!-- embedding.py -->
+  <rect x="55" y="800" width="310" height="40" rx="5" fill="#fff" stroke="#fcd34d" stroke-width="1"/>
+  <text x="210" y="818" text-anchor="middle" font-size="10" font-weight="600" fill="#92400e">embedding.py</text>
+  <text x="282" y="818" text-anchor="start" font-size="8" fill="#94a3b8">mock 向量生成</text>
+
+  <!-- workers/ -->
+  <rect x="410" y="670" width="260" height="90" rx="10" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5" filter="url(#shadow-lg)"/>
+  <text x="432" y="692" font-size="13" font-weight="700" fill="#dc2626">workers/</text>
+  <text x="500" y="692" font-size="10" fill="#f87171">异步任务处理</text>
+
+  <rect x="425" y="702" width="230" height="42" rx="5" fill="#fff" stroke="#fca5a5" stroke-width="1"/>
+  <text x="540" y="720" text-anchor="middle" font-size="10" font-weight="600" fill="#991b1b">BackgroundTaskQueue</text>
+  <text x="540" y="735" text-anchor="middle" font-size="8" fill="#94a3b8">asyncio.Queue + worker_loop</text>
+
+  <!-- models/ -->
+  <rect x="700" y="670" width="200" height="90" rx="10" fill="#f0f9ff" stroke="#7dd3fc" stroke-width="1.5" filter="url(#shadow-lg)"/>
+  <text x="722" y="692" font-size="13" font-weight="700" fill="#0369a1">models/</text>
+  <text x="785" y="692" font-size="10" fill="#38bdf8">领域实体</text>
+
+  <rect x="715" y="702" width="170" height="42" rx="5" fill="#fff" stroke="#7dd3fc" stroke-width="1"/>
+  <text x="800" y="720" text-anchor="middle" font-size="10" font-weight="600" fill="#0c4a6e">entities.py</text>
+  <text x="800" y="735" text-anchor="middle" font-size="8" fill="#94a3b8">Run→Step→ToolCall</text>
+
+  <!-- ===== DATA FLOW LEGEND ===== -->
+  <rect x="40" y="850" width="1020" height="22" rx="4" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="55" y1="861" x2="80" y2="861" stroke="#3b82f6" stroke-width="2"/>
+  <text x="85" y="865" font-size="9" fill="#475569">API→Service</text>
+  <line x1="175" y1="861" x2="200" y2="861" stroke="#10b981" stroke-width="2"/>
+  <text x="205" y="865" font-size="9" fill="#475569">Service→Repo</text>
+  <line x1="305" y1="861" x2="330" y2="861" stroke="#fbbf24" stroke-width="2" stroke-dasharray="4,3"/>
+  <text x="335" y="865" font-size="9" fill="#475569">Schema 校验</text>
+  <line x1="430" y1="861" x2="455" y2="861" stroke="#c084fc" stroke-width="2" stroke-dasharray="6,3"/>
+  <text x="460" y="865" font-size="9" fill="#475569">Protocol 接口</text>
+  <text x="620" y="865" font-size="9" fill="#94a3b8">依赖方向: api → services → protocols ← repositories（依赖倒置）</text>
+</svg>

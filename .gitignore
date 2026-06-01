@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.venv/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# Environment
+.env
+
+# Claude
+CLAUDE.md
+.claude/
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Src (deprecated .NET project)
+src/
